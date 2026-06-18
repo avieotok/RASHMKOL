@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>רשמקול ותמלול</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmOGE1YyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjViNmIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTE0IiBmaWxsPSJ1cmwoI2JnKSIvPgogIDwhLS0gbWljcm9waG9uZSAtLT4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cmVjdCB4PSIyMDYiIHk9IjExOCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxOTAiIHJ4PSI1MCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSJub25lIi8+CiAgICA8cGF0aCBkPSJNMTU0IDI0OCBhMTAyIDEwMiAwIDAgMCAyMDQgMCIvPgogICAgPGxpbmUgeDE9IjI1NiIgeTE9IjM1MCIgeDI9IjI1NiIgeTI9IjM5OCIvPgogICAgPGxpbmUgeDE9IjIwMCIgeTE9IjM5OCIgeDI9IjMxMiIgeTI9IjM5OCIvPgogIDwvZz4KPC9zdmc+Cg==">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="רשמקול">
+<meta name="theme-color" content="#0e1116">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Heebo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e1116;
+    --panel:#161b22;
+    --panel-2:#1c232d;
+    --ink:#e9edf2;
+    --muted:#8a96a6;
+    --line:#262e3a;
+    --accent:#ff6b5b;      /* כתום-אלמוג להקלטה */
+    --accent-soft:#ff6b5b22;
+    --ok:#4cd6a0;
+    --interim:#ffce6b;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;height:100%}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Assistant",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    display:flex;flex-direction:column;
+    min-height:100dvh;
+    padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+    -webkit-font-smoothing:antialiased;
+  }
+  header{
+    text-align:center;padding:22px 0 10px;
+  }
+  header h1{
+    font-family:"Heebo",sans-serif;
+    font-weight:900;font-size:24px;margin:0;letter-spacing:-.5px;
+  }
+  header p{color:var(--muted);margin:6px 0 0;font-size:14px}
+
+  .recorder{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:18px;
+    margin-top:14px;
+    display:flex;flex-direction:column;align-items:center;gap:14px;
+  }
+
+  /* כפתור הקלטה ראשי */
+  .rec-btn{
+    appearance:none;border:none;cursor:pointer;
+    width:96px;height:96px;border-radius:50%;
+    background:var(--accent);
+    display:grid;place-items:center;
+    transition:transform .12s ease, box-shadow .2s ease;
+    box-shadow:0 0 0 0 var(--accent-soft);
+    position:relative;
+  }
+  .rec-btn:active{transform:scale(.94)}
+  .rec-btn .icon{
+    width:34px;height:34px;border-radius:50%;background:#fff;
+    transition:all .2s ease;
+  }
+  .rec-btn.recording{animation:pulse 1.6s ease-out infinite}
+  .rec-btn.recording .icon{
+    width:30px;height:30px;border-radius:7px;background:#fff;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 var(--accent-soft)}
+    70%{box-shadow:0 0 0 26px transparent}
+    100%{box-shadow:0 0 0 0 transparent}
+  }
+
+  .timer{
+    font-family:"Heebo",sans-serif;font-weight:700;
+    font-size:30px;letter-spacing:1px;font-variant-numeric:tabular-nums;
+    direction:ltr;
+  }
+  .status{font-size:13px;color:var(--muted);min-height:18px;text-align:center}
+  .status.live{color:var(--accent)}
+  .status.err{color:#ff8a7a}
+
+  /* ויזואליזציית גלי קול */
+  canvas{
+    width:100%;height:64px;display:block;border-radius:12px;
+    background:var(--panel-2);
+  }
+
+  /* טאבים */
+  .tabs{display:flex;gap:8px;margin-top:16px}
+  .tab{
+    flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);
+    background:var(--panel);color:var(--muted);font-size:15px;font-weight:600;
+    text-align:center;cursor:pointer;
+  }
+  .tab.active{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
+
+  .card{
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:18px;padding:16px;margin-top:12px;flex:1;
+    display:flex;flex-direction:column;min-height:160px;
+  }
+  .card-title{font-size:13px;color:var(--muted);margin:0 0 10px;font-weight:600}
+
+  .transcript{
+    flex:1;font-size:18px;line-height:1.7;white-space:pre-wrap;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;
+  }
+  .transcript:empty::before{
+    content:"התמלול יופיע כאן בזמן שתדבר…";color:var(--muted);font-size:15px;
+  }
+  .transcript .interim{color:var(--interim)}
+
+  audio{width:100%;margin-top:4px;display:none}
+  audio.ready{display:block}
+  .no-audio{color:var(--muted);font-size:15px;margin:0}
+
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .btn{
+    flex:1;min-width:120px;padding:13px;border-radius:12px;border:1px solid var(--line);
+    background:var(--panel-2);color:var(--ink);font-size:15px;font-weight:600;
+    cursor:pointer;font-family:inherit;
+  }
+  .btn:active{opacity:.7}
+  .btn.danger{color:#ff8a7a;border-color:#3a2730}
+  .btn:disabled{opacity:.4;cursor:default}
+
+  .note{
+    font-size:12.5px;color:var(--muted);line-height:1.6;
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:13px 15px;margin-top:14px;
+  }
+  .note b{color:var(--ink)}
+  footer{text-align:center;color:var(--muted);font-size:11px;padding:14px 0}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>רשמקול ותמלול</h1>
+  <p>הקלטה ותמלול שיחה בעברית — ישירות מהדפדפן</p>
+</header>
+
+<div class="recorder">
+  <canvas id="wave"></canvas>
+  <button id="recBtn" class="rec-btn" aria-label="התחל הקלטה">
+    <span class="icon"></span>
+  </button>
+  <div class="timer" id="timer">00:00</div>
+  <div class="status" id="status">לחצו על הכפתור כדי להתחיל</div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" id="tabTrans" data-tab="trans">תמלול</div>
+  <div class="tab" id="tabAudio" data-tab="audio">הקלטה</div>
+</div>
+
+<div class="card" id="paneTrans">
+  <p class="card-title">תמלול השיחה</p>
+  <div class="transcript" id="transcript"></div>
+  <div class="actions">
+    <button class="btn" id="copyBtn" disabled>העתקת טקסט</button>
+    <button class="btn" id="saveTxtBtn" disabled>שמירה כקובץ</button>
+    <button class="btn danger" id="clearBtn" disabled>ניקוי</button>
+  </div>
+</div>
+
+<div class="card hidden" id="paneAudio">
+  <p class="card-title">קובץ ההקלטה</p>
+  <p class="no-audio" id="noAudio">עדיין אין הקלטה. סיימו הקלטה כדי להאזין.</p>
+  <audio id="player" controls></audio>
+  <div class="actions">
+    <button class="btn" id="downloadBtn" disabled>הורדת ההקלטה</button>
+  </div>
+</div>
+
+<div class="note">
+  <b>חשוב לאייפון:</b> כדי שהמיקרופון יעבוד, יש לפתוח את הדף ב‑<b>Safari</b> דרך כתובת <b>https</b> (לא קובץ מקומי), ולאשר גישה למיקרופון. התמלול האוטומטי דורש חיבור לאינטרנט. אם התמלול נעצר אחרי שתיקה — הוא יתחדש לבד תוך כדי הקלטה.
+</div>
+
+<footer>פועל מקומית בדפדפן · אין שליחת מידע לשרת חיצוני</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  // --- אלמנטים ---
+  const recBtn   = document.getElementById('recBtn');
+  const timerEl  = document.getElementById('timer');
+  const statusEl = document.getElementById('status');
+  const transEl  = document.getElementById('transcript');
+  const player   = document.getElementById('player');
+  const noAudio  = document.getElementById('noAudio');
+  const canvas   = document.getElementById('wave');
+  const ctx      = canvas.getContext('2d');
+
+  const copyBtn     = document.getElementById('copyBtn');
+  const saveTxtBtn  = document.getElementById('saveTxtBtn');
+  const clearBtn    = document.getElementById('clearBtn');
+  const downloadBtn = document.getElementById('downloadBtn');
+
+  // --- מצב ---
+  let recording = false;
+  let mediaRecorder = null;
+  let mediaStream = null;
+  let chunks = [];
+  let audioBlob = null;
+  let startTime = 0;
+  let timerInt = null;
+
+  let recognition = null;
+  let recogActive = false;
+  let finalText = "";
+  let interimText = "";
+
+  // Web Audio לוויזואליזציה
+  let audioCtx = null, analyser = null, rafId = null, source = null;
+
+  // --- עזרי טקסט ---
+  function setStatus(msg, cls){
+    statusEl.textContent = msg;
+    statusEl.className = "status" + (cls ? " " + cls : "");
+  }
+  function fmt(s){
+    const m = Math.floor(s/60), sec = s%60;
+    return String(m).padStart(2,'0') + ":" + String(sec).padStart(2,'0');
+  }
+  function renderTranscript(){
+    transEl.innerHTML = "";
+    if(finalText) transEl.appendChild(document.createTextNode(finalText));
+    if(interimText){
+      const span = document.createElement('span');
+      span.className = "interim";
+      span.textContent = (finalText ? " " : "") + interimText;
+      transEl.appendChild(span);
+    }
+    transEl.scrollTop = transEl.scrollHeight;
+    const has = !!(finalText.trim());
+    copyBtn.disabled = saveTxtBtn.disabled = clearBtn.disabled = !has;
+  }
+
+  // --- תמלול (Web Speech API) ---
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  function buildRecognition(){
+    if(!SR) return null;
+    const r = new SR();
+    r.lang = 'he-IL';
+    r.continuous = true;
+    r.interimResults = true;
+    r.onresult = function(e){
+      interimText = "";
+      for(let i=e.resultIndex; i<e.results.length; i++){
+        const t = e.results[i][0].transcript;
+        if(e.results[i].isFinal){
+          finalText += (finalText ? " " : "") + t.trim();
+        } else {
+          interimText += t;
+        }
+      }
+      renderTranscript();
+    };
+    r.onerror = function(e){
+      if(e.error === 'not-allowed' || e.error === 'service-not-allowed'){
+        setStatus("אין הרשאה למיקרופון לתמלול", "err");
+      } else if(e.error === 'no-speech'){
+        // נתעלם, הזיהוי יתחדש
+      }
+    };
+    r.onend = function(){
+      // באייפון הזיהוי נעצר לבד — נתחיל מחדש כל עוד מקליטים
+      if(recording){
+        try{ r.start(); }catch(_){}
+      } else {
+        recogActive = false;
+      }
+    };
+    return r;
+  }
+
+  // --- ויזואליזציה ---
+  function drawWave(){
+    if(!analyser){ return; }
+    const buf = new Uint8Array(analyser.frequencyBinCount);
+    analyser.getByteTimeDomainData(buf);
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0,0,w,h);
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = recording ? '#ff6b5b' : '#3a4554';
+    ctx.beginPath();
+    const slice = w / buf.length;
+    let x = 0;
+    for(let i=0;i<buf.length;i++){
+      const v = buf[i]/128.0;
+      const y = (v*h)/2;
+      i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+      x += slice;
+    }
+    ctx.stroke();
+    rafId = requestAnimationFrame(drawWave);
+  }
+  function sizeCanvas(){
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = canvas.clientWidth * dpr;
+    canvas.height = 64 * dpr;
+  }
+
+  // --- בחירת פורמט שמע נתמך ---
+  function pickMime(){
+    const opts = ['audio/mp4','audio/webm;codecs=opus','audio/webm',''];
+    for(const t of opts){
+      if(t === '' || (window.MediaRecorder && MediaRecorder.isTypeSupported(t))) return t;
+    }
+    return '';
+  }
+
+  // --- התחלת הקלטה ---
+  async function start(){
+    try{
+      mediaStream = await navigator.mediaDevices.getUserMedia({audio:true});
+    }catch(err){
+      setStatus("לא ניתן לגשת למיקרופון. בדקו הרשאות.", "err");
+      return;
+    }
+
+    // הקלטת קובץ
+    chunks = [];
+    const mime = pickMime();
+    try{
+      mediaRecorder = mime ? new MediaRecorder(mediaStream, {mimeType:mime})
+                           : new MediaRecorder(mediaStream);
+    }catch(_){
+      mediaRecorder = new MediaRecorder(mediaStream);
+    }
+    mediaRecorder.ondataavailable = e => { if(e.data.size>0) chunks.push(e.data); };
+    mediaRecorder.onstop = () => {
+      audioBlob = new Blob(chunks, {type: mediaRecorder.mimeType || 'audio/mp4'});
+      const url = URL.createObjectURL(audioBlob);
+      player.src = url;
+      player.classList.add('ready');
+      noAudio.style.display = 'none';
+      downloadBtn.disabled = false;
+    };
+    mediaRecorder.start();
+
+    // ויזואליזציה
+    try{
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      source = audioCtx.createMediaStreamSource(mediaStream);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 1024;
+      source.connect(analyser);
+      drawWave();
+    }catch(_){}
+
+    // תמלול
+    recognition = buildRecognition();
+    if(recognition){
+      try{ recognition.start(); recogActive = true; }catch(_){}
+      setStatus("מקליט ומתמלל…", "live");
+    } else {
+      setStatus("מקליט (תמלול לא נתמך בדפדפן זה)", "live");
+    }
+
+    // טיימר + מצב
+    recording = true;
+    recBtn.classList.add('recording');
+    recBtn.setAttribute('aria-label','עצור הקלטה');
+    startTime = Date.now();
+    timerEl.textContent = "00:00";
+    timerInt = setInterval(()=>{
+      timerEl.textContent = fmt(Math.floor((Date.now()-startTime)/1000));
+    }, 500);
+  }
+
+  // --- עצירה ---
+  function stop(){
+    recording = false;
+    recBtn.classList.remove('recording');
+    recBtn.setAttribute('aria-label','התחל הקלטה');
+    clearInterval(timerInt);
+
+    if(recognition){ try{ recognition.stop(); }catch(_){} }
+    interimText = ""; renderTranscript();
+
+    if(mediaRecorder && mediaRecorder.state !== 'inactive'){
+      try{ mediaRecorder.stop(); }catch(_){}
+    }
+    if(mediaStream){ mediaStream.getTracks().forEach(t=>t.stop()); }
+    if(rafId) cancelAnimationFrame(rafId);
+    if(audioCtx){ try{ audioCtx.close(); }catch(_){} audioCtx=null; analyser=null; }
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    setStatus(finalText.trim() ? "ההקלטה הסתיימה" : "ההקלטה הסתיימה (אין טקסט)", "");
+  }
+
+  recBtn.addEventListener('click', ()=> recording ? stop() : start());
+
+  // --- טאבים ---
+  const paneTrans = document.getElementById('paneTrans');
+  const paneAudio = document.getElementById('paneAudio');
+  document.querySelectorAll('.tab').forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      const isTrans = tab.dataset.tab === 'trans';
+      paneTrans.classList.toggle('hidden', !isTrans);
+      paneAudio.classList.toggle('hidden', isTrans);
+    });
+  });
+
+  // --- פעולות ---
+  copyBtn.addEventListener('click', async ()=>{
+    try{
+      await navigator.clipboard.writeText(finalText.trim());
+      const o = copyBtn.textContent; copyBtn.textContent = "הועתק ✓";
+      setTimeout(()=>copyBtn.textContent=o, 1500);
+    }catch(_){
+      setStatus("ההעתקה נכשלה — סמנו והעתיקו ידנית", "err");
+    }
+  });
+
+  saveTxtBtn.addEventListener('click', ()=>{
+    const blob = new Blob([finalText.trim()], {type:'text/plain;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'תמלול_' + new Date().toISOString().slice(0,16).replace('T','_') + '.txt';
+    a.click();
+  });
+
+  clearBtn.addEventListener('click', ()=>{
+    finalText = ""; interimText = ""; renderTranscript();
+    setStatus("נוקה", "");
+  });
+
+  downloadBtn.addEventListener('click', ()=>{
+    if(!audioBlob) return;
+    const ext = (audioBlob.type.indexOf('mp4')>-1) ? 'm4a' : 'webm';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(audioBlob);
+    a.download = 'הקלטה_' + new Date().toISOString().slice(0,16).replace('T','_') + '.' + ext;
+    a.click();
+  });
+
+  // --- אתחול ---
+  sizeCanvas();
+  window.addEventListener('resize', sizeCanvas);
+  if(!SR){
+    setStatus("הערה: תמלול אוטומטי אינו נתמך בדפדפן זה (ההקלטה כן תעבוד)", "");
+  }
+})();
+</script>
+</body>
+</html>
