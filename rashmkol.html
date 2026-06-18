@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>רשמקול ותמלול</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Heebo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e1116;
+    --panel:#161b22;
+    --panel-2:#1c232d;
+    --ink:#e9edf2;
+    --muted:#8a96a6;
+    --line:#262e3a;
+    --accent:#ff6b5b;      /* כתום-אלמוג להקלטה */
+    --accent-soft:#ff6b5b22;
+    --ok:#4cd6a0;
+    --interim:#ffce6b;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;height:100%}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Assistant",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    display:flex;flex-direction:column;
+    min-height:100dvh;
+    padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+    -webkit-font-smoothing:antialiased;
+  }
+  header{
+    text-align:center;padding:22px 0 10px;
+  }
+  header h1{
+    font-family:"Heebo",sans-serif;
+    font-weight:900;font-size:24px;margin:0;letter-spacing:-.5px;
+  }
+  header p{color:var(--muted);margin:6px 0 0;font-size:14px}
+
+  .recorder{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:18px;
+    margin-top:14px;
+    display:flex;flex-direction:column;align-items:center;gap:14px;
+  }
+
+  /* כפתור הקלטה ראשי */
+  .rec-btn{
+    appearance:none;border:none;cursor:pointer;
+    width:96px;height:96px;border-radius:50%;
+    background:var(--accent);
+    display:grid;place-items:center;
+    transition:transform .12s ease, box-shadow .2s ease;
+    box-shadow:0 0 0 0 var(--accent-soft);
+    position:relative;
+  }
+  .rec-btn:active{transform:scale(.94)}
+  .rec-btn .icon{
+    width:34px;height:34px;border-radius:50%;background:#fff;
+    transition:all .2s ease;
+  }
+  .rec-btn.recording{animation:pulse 1.6s ease-out infinite}
+  .rec-btn.recording .icon{
+    width:30px;height:30px;border-radius:7px;background:#fff;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 var(--accent-soft)}
+    70%{box-shadow:0 0 0 26px transparent}
+    100%{box-shadow:0 0 0 0 transparent}
+  }
+
+  .timer{
+    font-family:"Heebo",sans-serif;font-weight:700;
+    font-size:30px;letter-spacing:1px;font-variant-numeric:tabular-nums;
+    direction:ltr;
+  }
+  .status{font-size:13px;color:var(--muted);min-height:18px;text-align:center}
+  .status.live{color:var(--accent)}
+  .status.err{color:#ff8a7a}
+
+  /* ויזואליזציית גלי קול */
+  canvas{
+    width:100%;height:64px;display:block;border-radius:12px;
+    background:var(--panel-2);
+  }
+
+  /* טאבים */
+  .tabs{display:flex;gap:8px;margin-top:16px}
+  .tab{
+    flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);
+    background:var(--panel);color:var(--muted);font-size:15px;font-weight:600;
+    text-align:center;cursor:pointer;
+  }
+  .tab.active{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
+
+  .card{
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:18px;padding:16px;margin-top:12px;flex:1;
+    display:flex;flex-direction:column;min-height:160px;
+  }
+  .card-title{font-size:13px;color:var(--muted);margin:0 0 10px;font-weight:600}
+
+  .transcript{
+    flex:1;font-size:18px;line-height:1.7;white-space:pre-wrap;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;
+  }
+  .transcript:empty::before{
+    content:"התמלול יופיע כאן בזמן שתדבר…";color:var(--muted);font-size:15px;
+  }
+  .transcript .interim{color:var(--interim)}
+
+  audio{width:100%;margin-top:4px;display:none}
+  audio.ready{display:block}
+  .no-audio{color:var(--muted);font-size:15px;margin:0}
+
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .btn{
+    flex:1;min-width:120px;padding:13px;border-radius:12px;border:1px solid var(--line);
+    background:var(--panel-2);color:var(--ink);font-size:15px;font-weight:600;
+    cursor:pointer;font-family:inherit;
+  }
+  .btn:active{opacity:.7}
+  .btn.danger{color:#ff8a7a;border-color:#3a2730}
+  .btn:disabled{opacity:.4;cursor:default}
+
+  .note{
+    font-size:12.5px;color:var(--muted);line-height:1.6;
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:13px 15px;margin-top:14px;
+  }
+  .note b{color:var(--ink)}
+  footer{text-align:center;color:var(--muted);font-size:11px;padding:14px 0}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>רשמקול ותמלול</h1>
+  <p>הקלטה ותמלול שיחה בעברית — ישירות מהדפדפן</p>
+</header>
+
+<div class="recorder">
+  <canvas id="wave"></canvas>
+  <button id="recBtn" class="rec-btn" aria-label="התחל הקלטה">
+    <span class="icon"></span>
+  </button>
+  <div class="timer" id="timer">00:00</div>
+  <div class="status" id="status">לחצו על הכפתור כדי להתחיל</div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" id="tabTrans" data-tab="trans">תמלול</div>
+  <div class="tab" id="tabAudio" data-tab="audio">הקלטה</div>
+</div>
+
+<div class="card" id="paneTrans">
+  <p class="card-title">תמלול השיחה</p>
+  <div class="transcript" id="transcript"></div>
+  <div class="actions">
+    <button class="btn" id="copyBtn" disabled>העתקת טקסט</button>
+    <button class="btn" id="saveTxtBtn" disabled>שמירה כקובץ</button>
+    <button class="btn danger" id="clearBtn" disabled>ניקוי</button>
+  </div>
+</div>
+
+<div class="card hidden" id="paneAudio">
+  <p class="card-title">קובץ ההקלטה</p>
+  <p class="no-audio" id="noAudio">עדיין אין הקלטה. סיימו הקלטה כדי להאזין.</p>
+  <audio id="player" controls></audio>
+  <div class="actions">
+    <button class="btn" id="downloadBtn" disabled>הורדת ההקלטה</button>
+  </div>
+</div>
+
+<div class="note">
+  <b>חשוב לאייפון:</b> כדי שהמיקרופון יעבוד, יש לפתוח את הדף ב‑<b>Safari</b> דרך כתובת <b>https</b> (לא קובץ מקומי), ולאשר גישה למיקרופון. התמלול האוטומטי דורש חיבור לאינטרנט. אם התמלול נעצר אחרי שתיקה — הוא יתחדש לבד תוך כדי הקלטה.
+</div>
+
+<footer>פועל מקומית בדפדפן · אין שליחת מידע לשרת חיצוני</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  // --- אלמנטים ---
+  const recBtn   = document.getElementById('recBtn');
+  const timerEl  = document.getElementById('timer');
+  const statusEl = document.getElementById('status');
+  const transEl  = document.getElementById('transcript');
+  const player   = document.getElementById('player');
+  const noAudio  = document.getElementById('noAudio');
+  const canvas   = document.getElementById('wave');
+  const ctx      = canvas.getContext('2d');
+
+  const copyBtn     = document.getElementById('copyBtn');
+  const saveTxtBtn  = document.getElementById('saveTxtBtn');
+  const clearBtn    = document.getElementById('clearBtn');
+  const downloadBtn = document.getElementById('downloadBtn');
+
+  // --- מצב ---
+  let recording = false;
+  let mediaRecorder = null;
+  let mediaStream = null;
+  let chunks = [];
+  let audioBlob = null;
+  let startTime = 0;
+  let timerInt = null;
+
+  let recognition = null;
+  let recogActive = false;
+  let finalText = "";
+  let interimText = "";
+
+  // Web Audio לוויזואליזציה
+  let audioCtx = null, analyser = null, rafId = null, source = null;
+
+  // --- עזרי טקסט ---
+  function setStatus(msg, cls){
+    statusEl.textContent = msg;
+    statusEl.className = "status" + (cls ? " " + cls : "");
+  }
+  function fmt(s){
+    const m = Math.floor(s/60), sec = s%60;
+    return String(m).padStart(2,'0') + ":" + String(sec).padStart(2,'0');
+  }
+  function renderTranscript(){
+    transEl.innerHTML = "";
+    if(finalText) transEl.appendChild(document.createTextNode(finalText));
+    if(interimText){
+      const span = document.createElement('span');
+      span.className = "interim";
+      span.textContent = (finalText ? " " : "") + interimText;
+      transEl.appendChild(span);
+    }
+    transEl.scrollTop = transEl.scrollHeight;
+    const has = !!(finalText.trim());
+    copyBtn.disabled = saveTxtBtn.disabled = clearBtn.disabled = !has;
+  }
+
+  // --- תמלול (Web Speech API) ---
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  function buildRecognition(){
+    if(!SR) return null;
+    const r = new SR();
+    r.lang = 'he-IL';
+    r.continuous = true;
+    r.interimResults = true;
+    r.onresult = function(e){
+      interimText = "";
+      for(let i=e.resultIndex; i<e.results.length; i++){
+        const t = e.results[i][0].transcript;
+        if(e.results[i].isFinal){
+          finalText += (finalText ? " " : "") + t.trim();
+        } else {
+          interimText += t;
+        }
+      }
+      renderTranscript();
+    };
+    r.onerror = function(e){
+      if(e.error === 'not-allowed' || e.error === 'service-not-allowed'){
+        setStatus("אין הרשאה למיקרופון לתמלול", "err");
+      } else if(e.error === 'no-speech'){
+        // נתעלם, הזיהוי יתחדש
+      }
+    };
+    r.onend = function(){
+      // באייפון הזיהוי נעצר לבד — נתחיל מחדש כל עוד מקליטים
+      if(recording){
+        try{ r.start(); }catch(_){}
+      } else {
+        recogActive = false;
+      }
+    };
+    return r;
+  }
+
+  // --- ויזואליזציה ---
+  function drawWave(){
+    if(!analyser){ return; }
+    const buf = new Uint8Array(analyser.frequencyBinCount);
+    analyser.getByteTimeDomainData(buf);
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0,0,w,h);
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = recording ? '#ff6b5b' : '#3a4554';
+    ctx.beginPath();
+    const slice = w / buf.length;
+    let x = 0;
+    for(let i=0;i<buf.length;i++){
+      const v = buf[i]/128.0;
+      const y = (v*h)/2;
+      i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+      x += slice;
+    }
+    ctx.stroke();
+    rafId = requestAnimationFrame(drawWave);
+  }
+  function sizeCanvas(){
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = canvas.clientWidth * dpr;
+    canvas.height = 64 * dpr;
+  }
+
+  // --- בחירת פורמט שמע נתמך ---
+  function pickMime(){
+    const opts = ['audio/mp4','audio/webm;codecs=opus','audio/webm',''];
+    for(const t of opts){
+      if(t === '' || (window.MediaRecorder && MediaRecorder.isTypeSupported(t))) return t;
+    }
+    return '';
+  }
+
+  // --- התחלת הקלטה ---
+  async function start(){
+    try{
+      mediaStream = await navigator.mediaDevices.getUserMedia({audio:true});
+    }catch(err){
+      setStatus("לא ניתן לגשת למיקרופון. בדקו הרשאות.", "err");
+      return;
+    }
+
+    // הקלטת קובץ
+    chunks = [];
+    const mime = pickMime();
+    try{
+      mediaRecorder = mime ? new MediaRecorder(mediaStream, {mimeType:mime})
+                           : new MediaRecorder(mediaStream);
+    }catch(_){
+      mediaRecorder = new MediaRecorder(mediaStream);
+    }
+    mediaRecorder.ondataavailable = e => { if(e.data.size>0) chunks.push(e.data); };
+    mediaRecorder.onstop = () => {
+      audioBlob = new Blob(chunks, {type: mediaRecorder.mimeType || 'audio/mp4'});
+      const url = URL.createObjectURL(audioBlob);
+      player.src = url;
+      player.classList.add('ready');
+      noAudio.style.display = 'none';
+      downloadBtn.disabled = false;
+    };
+    mediaRecorder.start();
+
+    // ויזואליזציה
+    try{
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      source = audioCtx.createMediaStreamSource(mediaStream);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 1024;
+      source.connect(analyser);
+      drawWave();
+    }catch(_){}
+
+    // תמלול
+    recognition = buildRecognition();
+    if(recognition){
+      try{ recognition.start(); recogActive = true; }catch(_){}
+      setStatus("מקליט ומתמלל…", "live");
+    } else {
+      setStatus("מקליט (תמלול לא נתמך בדפדפן זה)", "live");
+    }
+
+    // טיימר + מצב
+    recording = true;
+    recBtn.classList.add('recording');
+    recBtn.setAttribute('aria-label','עצור הקלטה');
+    startTime = Date.now();
+    timerEl.textContent = "00:00";
+    timerInt = setInterval(()=>{
+      timerEl.textContent = fmt(Math.floor((Date.now()-startTime)/1000));
+    }, 500);
+  }
+
+  // --- עצירה ---
+  function stop(){
+    recording = false;
+    recBtn.classList.remove('recording');
+    recBtn.setAttribute('aria-label','התחל הקלטה');
+    clearInterval(timerInt);
+
+    if(recognition){ try{ recognition.stop(); }catch(_){} }
+    interimText = ""; renderTranscript();
+
+    if(mediaRecorder && mediaRecorder.state !== 'inactive'){
+      try{ mediaRecorder.stop(); }catch(_){}
+    }
+    if(mediaStream){ mediaStream.getTracks().forEach(t=>t.stop()); }
+    if(rafId) cancelAnimationFrame(rafId);
+    if(audioCtx){ try{ audioCtx.close(); }catch(_){} audioCtx=null; analyser=null; }
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    setStatus(finalText.trim() ? "ההקלטה הסתיימה" : "ההקלטה הסתיימה (אין טקסט)", "");
+  }
+
+  recBtn.addEventListener('click', ()=> recording ? stop() : start());
+
+  // --- טאבים ---
+  const paneTrans = document.getElementById('paneTrans');
+  const paneAudio = document.getElementById('paneAudio');
+  document.querySelectorAll('.tab').forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      const isTrans = tab.dataset.tab === 'trans';
+      paneTrans.classList.toggle('hidden', !isTrans);
+      paneAudio.classList.toggle('hidden', isTrans);
+    });
+  });
+
+  // --- פעולות ---
+  copyBtn.addEventListener('click', async ()=>{
+    try{
+      await navigator.clipboard.writeText(finalText.trim());
+      const o = copyBtn.textContent; copyBtn.textContent = "הועתק ✓";
+      setTimeout(()=>copyBtn.textContent=o, 1500);
+    }catch(_){
+      setStatus("ההעתקה נכשלה — סמנו והעתיקו ידנית", "err");
+    }
+  });
+
+  saveTxtBtn.addEventListener('click', ()=>{
+    const blob = new Blob([finalText.trim()], {type:'text/plain;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'תמלול_' + new Date().toISOString().slice(0,16).replace('T','_') + '.txt';
+    a.click();
+  });
+
+  clearBtn.addEventListener('click', ()=>{
+    finalText = ""; interimText = ""; renderTranscript();
+    setStatus("נוקה", "");
+  });
+
+  downloadBtn.addEventListener('click', ()=>{
+    if(!audioBlob) return;
+    const ext = (audioBlob.type.indexOf('mp4')>-1) ? 'm4a' : 'webm';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(audioBlob);
+    a.download = 'הקלטה_' + new Date().toISOString().slice(0,16).replace('T','_') + '.' + ext;
+    a.click();
+  });
+
+  // --- אתחול ---
+  sizeCanvas();
+  window.addEventListener('resize', sizeCanvas);
+  if(!SR){
+    setStatus("הערה: תמלול אוטומטי אינו נתמך בדפדפן זה (ההקלטה כן תעבוד)", "");
+  }
+})();
+</script>
+</body>
+</html>
